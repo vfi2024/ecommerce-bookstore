@@ -1,0 +1,123 @@
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "../auth/AuthContext";
+
+interface ProdusUpdateDto {
+  nume: string;
+  descriere: string;
+  pret: number;
+  stoc: number;
+  imagineUrl: string;
+}
+
+interface FormularEditareProdusProps {
+  id: number;
+  initial: ProdusUpdateDto;
+}
+
+async function editeazaProdus(
+  id: number,
+  dto: ProdusUpdateDto,
+  token: string | null,
+) {
+  const response = await fetch(`https://localhost:7245/produse/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(dto),
+  });
+
+  if (!response.ok) {
+    throw new Error("Eroare la editarea produsului");
+  }
+}
+
+function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
+  const [nume, setNume] = useState(initial.nume);
+  const [descriere, setDescriere] = useState(initial.descriere);
+  const [pret, setPret] = useState(initial.pret);
+  const [stoc, setStoc] = useState(initial.stoc);
+  const [imagineUrl, setImagineUrl] = useState(initial.imagineUrl);
+
+  const queryClient = useQueryClient();
+  const { token } = useAuth();
+
+  const mutation = useMutation({
+    mutationFn: (dto: ProdusUpdateDto) => editeazaProdus(id, dto, token),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["produse"] });
+      queryClient.invalidateQueries({ queryKey: ["produs", String(id)] });
+    },
+  });
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    mutation.mutate({ nume, descriere, pret, stoc, imagineUrl });
+  }
+
+  const clasaInput =
+    "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none";
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="mt-6 space-y-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+    >
+      <h2 className="text-lg font-semibold text-slate-900">
+        Editează produsul
+      </h2>
+
+      <input
+        value={nume}
+        onChange={(e) => setNume(e.target.value)}
+        placeholder="Nume"
+        className={clasaInput}
+      />
+      <input
+        value={descriere}
+        onChange={(e) => setDescriere(e.target.value)}
+        placeholder="Descriere"
+        className={clasaInput}
+      />
+      <input
+        type="number"
+        value={pret}
+        onChange={(e) => setPret(Number(e.target.value))}
+        placeholder="Preț"
+        className={clasaInput}
+      />
+      <input
+        type="number"
+        value={stoc}
+        onChange={(e) => setStoc(Number(e.target.value))}
+        placeholder="Stoc"
+        className={clasaInput}
+      />
+      <input
+        value={imagineUrl}
+        onChange={(e) => setImagineUrl(e.target.value)}
+        placeholder="Adresa imaginii"
+        className={clasaInput}
+      />
+
+      {mutation.isError && (
+        <p className="text-sm text-red-600">{mutation.error.message}</p>
+      )}
+      {mutation.isSuccess && (
+        <p className="text-sm text-green-600">Produsul a fost actualizat.</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={mutation.isPending}
+        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+      >
+        {mutation.isPending ? "Se salvează..." : "Salvează modificările"}
+      </button>
+    </form>
+  );
+}
+
+export default FormularEditareProdus;
