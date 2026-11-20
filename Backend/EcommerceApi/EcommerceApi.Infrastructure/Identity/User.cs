@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
-namespace EcommerceApi.Models
+namespace EcommerceApi.Infrastructure.Identity
 
 {
     public class User:IdentityUser

@@ -1,9 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using EcommerceApi.Models;
+
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
+using EcommerceApi.Domain.Entities;
+using EcommerceApi.Infrastructure.Identity;
 
-namespace EcommerceApi.Data;
+
+
+namespace EcommerceApi.Infrastructure.Data;
 
 
 public class EcommerceDbContext : IdentityDbContext<User>

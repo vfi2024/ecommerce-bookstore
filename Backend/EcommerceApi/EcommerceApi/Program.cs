@@ -1,7 +1,12 @@
-using EcommerceApi.Data;
-using EcommerceApi.DTOs;
-using EcommerceApi.Models;
-using EcommerceApi.Services;
+
+
+
+using EcommerceApi.Application.DTOs;
+
+using EcommerceApi.Domain.Entities;
+using EcommerceApi.Infrastructure.Data;
+using EcommerceApi.Infrastructure.Identity;
+using EcommerceApi.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -16,8 +21,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+
 builder.Services.AddDbContext<EcommerceDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        b => b.MigrationsAssembly("EcommerceApi.Infrastructure")));
+
 
 builder.Services.AddScoped<TokenService>();
 

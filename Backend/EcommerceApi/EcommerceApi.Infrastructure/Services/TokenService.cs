@@ -2,9 +2,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using EcommerceApi.Models;
+using Microsoft.Extensions.Configuration;
 
-namespace EcommerceApi.Services;
+using EcommerceApi.Infrastructure.Identity;
+
+namespace EcommerceApi.Infrastructure.Services;
 
 public class TokenService
 {

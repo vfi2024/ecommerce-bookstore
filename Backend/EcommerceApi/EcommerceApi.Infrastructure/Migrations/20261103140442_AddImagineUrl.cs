@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace EcommerceApi.Migrations
+namespace EcommerceApi.Infrastructure.Data.Migrations
 {
     /// <inheritdoc />
     public partial class AddImagineUrl : Migration
