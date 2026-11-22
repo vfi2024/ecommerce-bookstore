@@ -1,0 +1,37 @@
+﻿using EcommerceApi.Application.DTOs;
+using EcommerceApi.Application.Interfaces;
+using EcommerceApi.Domain.Entities;
+
+namespace EcommerceApi.Endpoints;
+
+public static class ProdusEndpoints
+{
+    public static void MapProdusEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/produse");
+
+        group.MapGet("/", async (IProdusService service) =>
+            Results.Ok(await service.GetAllAsync()));
+
+        group.MapGet("/{id}", async (int id, IProdusService service) =>
+            await service.GetByIdAsync(id) is Produs produs
+                ? Results.Ok(produs)
+                : Results.NotFound());
+
+        group.MapPost("/", async (ProdusCreateDto dto, IProdusService service) =>
+        {
+            var produs = await service.CreateAsync(dto);
+            return Results.Created($"/produse/{produs.Id}", produs);
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
+
+        group.MapPut("/{id}", async (int id, ProdusUpdateDto dto, IProdusService service) =>
+        {
+            var produs = await service.UpdateAsync(id, dto);
+            return produs is null ? Results.NotFound() : Results.Ok(produs);
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
+
+        group.MapDelete("/{id}", async (int id, IProdusService service) =>
+            await service.DeleteAsync(id) ? Results.NoContent() : Results.NotFound())
+            .RequireAuthorization(policy => policy.RequireRole("Admin"));
+    }
+}
