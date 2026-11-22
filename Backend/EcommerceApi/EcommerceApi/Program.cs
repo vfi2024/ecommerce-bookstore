@@ -1,11 +1,12 @@
-using EcommerceApi.Application.DTOs;
-using EcommerceApi.Application.Interfaces;      // NOU
-using EcommerceApi.Application.Services;        // NOU
-using EcommerceApi.Domain.Entities;
+using EcommerceApi.Application.Interfaces;
+using EcommerceApi.Application.Services;
+using EcommerceApi.Application.Validators;
+using EcommerceApi.Endpoints;
 using EcommerceApi.Infrastructure.Data;
 using EcommerceApi.Infrastructure.Identity;
-using EcommerceApi.Infrastructure.Repositories; // NOU
+using EcommerceApi.Infrastructure.Repositories;
 using EcommerceApi.Infrastructure.Services;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,8 +26,9 @@ builder.Services.AddDbContext<EcommerceDbContext>(options =>
         b => b.MigrationsAssembly("EcommerceApi.Infrastructure")));
 
 builder.Services.AddScoped<TokenService>();
-builder.Services.AddScoped<IProdusRepository, ProdusRepository>(); // NOU
-builder.Services.AddScoped<IProdusService, ProdusService>();       // NOU
+builder.Services.AddScoped<IProdusRepository, ProdusRepository>();
+builder.Services.AddScoped<IProdusService, ProdusService>();
+builder.Services.AddValidatorsFromAssemblyContaining<ProdusCreateDtoValidator>();
 
 builder.Services.AddIdentity<User, IdentityRole>(options =>
 {
@@ -104,70 +106,7 @@ app.UseAuthorization();
 
 app.MapGet("/", () => "Ecommerce API is running!");
 
-//get
-app.MapGet("/produse", async (IProdusService service) =>
-    Results.Ok(await service.GetAllAsync()));
-
-//get id
-app.MapGet("/produse/{id}", async (int id, IProdusService service) =>
-    await service.GetByIdAsync(id) is Produs produs
-        ? Results.Ok(produs)
-        : Results.NotFound());
-
-//post
-app.MapPost("/produse", async (ProdusCreateDto dto, IProdusService service) =>
-{
-    var produs = await service.CreateAsync(dto);
-    return Results.Created($"/produse/{produs.Id}", produs);
-}).RequireAuthorization(policy => policy.RequireRole("Admin"));
-
-//put
-app.MapPut("/produse/{id}", async (int id, ProdusUpdateDto dto, IProdusService service) =>
-{
-    var produs = await service.UpdateAsync(id, dto);
-    return produs is null ? Results.NotFound() : Results.Ok(produs);
-}).RequireAuthorization(policy => policy.RequireRole("Admin"));
-
-//delete
-app.MapDelete("/produse/{id}", async (int id, IProdusService service) =>
-    await service.DeleteAsync(id) ? Results.NoContent() : Results.NotFound())
-    .RequireAuthorization(policy => policy.RequireRole("Admin"));
-
-//endpoint pentru înregistrare
-app.MapPost("/auth/register", async (RegisterDto dto, UserManager<User> userManager) =>
-{
-    var user = new User
-    {
-        UserName = dto.Email,
-        Email = dto.Email,
-        NumeComplet = dto.NumeComplet
-    };
-
-    var rezultat = await userManager.CreateAsync(user, dto.Parola);
-
-    if (!rezultat.Succeeded)
-    {
-        return Results.BadRequest(rezultat.Errors);
-    }
-
-    await userManager.AddToRoleAsync(user, "Client");
-
-    return Results.Ok(new { mesaj = "Utilizator înregistrat cu succes" });
-});
-
-//endpoint pentru autentificare
-app.MapPost("/auth/login", async (LoginDto dto, UserManager<User> userManager, TokenService tokenService) =>
-{
-    var user = await userManager.FindByEmailAsync(dto.Email);
-    if (user is null) return Results.Unauthorized();
-
-    var parolaCorecta = await userManager.CheckPasswordAsync(user, dto.Parola);
-    if (!parolaCorecta) return Results.Unauthorized();
-
-    var roluri = await userManager.GetRolesAsync(user);
-    var token = tokenService.GenerateToken(user, roluri);
-
-    return Results.Ok(new { token });
-});
+app.MapProdusEndpoints();
+app.MapAuthEndpoints();
 
 app.Run();

@@ -1,6 +1,7 @@
 ﻿using EcommerceApi.Application.DTOs;
 using EcommerceApi.Application.Interfaces;
 using EcommerceApi.Domain.Entities;
+using FluentValidation;
 
 namespace EcommerceApi.Endpoints;
 
@@ -18,14 +19,25 @@ public static class ProdusEndpoints
                 ? Results.Ok(produs)
                 : Results.NotFound());
 
-        group.MapPost("/", async (ProdusCreateDto dto, IProdusService service) =>
+        group.MapPost("/", async (ProdusCreateDto dto, IProdusService service, IValidator<ProdusCreateDto> validator) =>
         {
+            var validare = await validator.ValidateAsync(dto);
+            if (!validare.IsValid)
+                return Results.ValidationProblem(validare.ToDictionary());
+
+
+
             var produs = await service.CreateAsync(dto);
             return Results.Created($"/produse/{produs.Id}", produs);
         }).RequireAuthorization(policy => policy.RequireRole("Admin"));
 
-        group.MapPut("/{id}", async (int id, ProdusUpdateDto dto, IProdusService service) =>
+        group.MapPut("/{id}", async (int id, ProdusUpdateDto dto, IProdusService service, IValidator<ProdusUpdateDto> validator) =>
         {
+
+            var validare = await validator.ValidateAsync(dto);
+            if (!validare.IsValid)
+                return Results.ValidationProblem(validare.ToDictionary());
+
             var produs = await service.UpdateAsync(id, dto);
             return produs is null ? Results.NotFound() : Results.Ok(produs);
         }).RequireAuthorization(policy => policy.RequireRole("Admin"));

@@ -1,0 +1,16 @@
+﻿using EcommerceApi.Application.DTOs;
+using FluentValidation;
+
+namespace EcommerceApi.Application.Validators;
+
+public class ProdusCreateDtoValidator : AbstractValidator<ProdusCreateDto>
+{
+    public ProdusCreateDtoValidator()
+    {
+        RuleFor(x => x.Nume).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.Descriere).MaximumLength(2000);
+        RuleFor(x => x.Pret).GreaterThan(0);
+        RuleFor(x => x.Stoc).GreaterThanOrEqualTo(0);
+        RuleFor(x => x.ImagineUrl).MaximumLength(500);
+    }
+}
