@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../auth/AuthContext"; // NOU (1)
+import { useAuth } from "../auth/AuthContext";
+import { EroareValidare, aruncaEroareDinRaspuns } from "../utils/erori"; // modificarea 1
 
 interface ProdusCreateDto {
   nume: string;
@@ -10,18 +11,17 @@ interface ProdusCreateDto {
 }
 
 async function adaugaProdus(produsNou: ProdusCreateDto, token: string | null) {
-  // NOU (2): token ca parametru
   const response = await fetch("https://localhost:7245/produse", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`, // NOU (2): header-ul cu token
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(produsNou),
   });
 
   if (!response.ok) {
-    throw new Error("Eroare la adăugarea produsului");
+    await aruncaEroareDinRaspuns(response, "Eroare la adăugarea produsului"); // modificarea 2
   }
 
   return response.json();
@@ -34,10 +34,10 @@ function FormularProdus() {
   const [stoc, setStoc] = useState(0);
 
   const queryClient = useQueryClient();
-  const { token } = useAuth(); // NOU (3)
+  const { token } = useAuth();
 
   const mutation = useMutation({
-    mutationFn: (dto: ProdusCreateDto) => adaugaProdus(dto, token), // NOU (4)
+    mutationFn: (dto: ProdusCreateDto) => adaugaProdus(dto, token),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["produse"] });
       setNume("");
@@ -46,6 +46,12 @@ function FormularProdus() {
       setStoc(0);
     },
   });
+
+  // modificarea 3: toate mesajele de validare, într-o singură listă
+  const erori =
+    mutation.error instanceof EroareValidare
+      ? Object.values(mutation.error.errors).flat()
+      : [];
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -89,6 +95,16 @@ function FormularProdus() {
       >
         Adaugă produs
       </button>
+
+      {/* modificarea 4: mesajele de validare, pe toată lățimea grilei */}
+      {erori.map((mesaj) => (
+        <p
+          key={mesaj}
+          className="text-sm text-red-600 sm:col-span-2 lg:col-span-5"
+        >
+          {mesaj}
+        </p>
+      ))}
     </form>
   );
 }

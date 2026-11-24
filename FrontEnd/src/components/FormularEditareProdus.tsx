@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../auth/AuthContext";
+import EroareCamp from "./EroareCamp";
+import { EroareValidare, aruncaEroareDinRaspuns } from "../utils/erori";
 
 interface ProdusUpdateDto {
   nume: string;
@@ -30,7 +32,7 @@ async function editeazaProdus(
   });
 
   if (!response.ok) {
-    throw new Error("Eroare la editarea produsului");
+    await aruncaEroareDinRaspuns(response, "Eroare editare produs");
   }
 }
 
@@ -51,6 +53,9 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
       queryClient.invalidateQueries({ queryKey: ["produs", String(id)] });
     },
   });
+
+  const eroriCamp: Record<string, string[]> =
+    mutation.error instanceof EroareValidare ? mutation.error.errors : {};
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,12 +80,14 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
         placeholder="Nume"
         className={clasaInput}
       />
+      <EroareCamp mesaje={eroriCamp.Nume} />
       <input
         value={descriere}
         onChange={(e) => setDescriere(e.target.value)}
         placeholder="Descriere"
         className={clasaInput}
       />
+      <EroareCamp mesaje={eroriCamp.Descriere} />
       <input
         type="number"
         value={pret}
@@ -88,6 +95,7 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
         placeholder="Preț"
         className={clasaInput}
       />
+      <EroareCamp mesaje={eroriCamp.Pret} />
       <input
         type="number"
         value={stoc}
@@ -95,14 +103,16 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
         placeholder="Stoc"
         className={clasaInput}
       />
+      <EroareCamp mesaje={eroriCamp.Stoc} />
       <input
         value={imagineUrl}
         onChange={(e) => setImagineUrl(e.target.value)}
         placeholder="Adresa imaginii"
         className={clasaInput}
       />
+      <EroareCamp mesaje={eroriCamp.ImagineUrl} />
 
-      {mutation.isError && (
+      {mutation.isError && !(mutation.error instanceof EroareValidare) && (
         <p className="text-sm text-red-600">{mutation.error.message}</p>
       )}
       {mutation.isSuccess && (
