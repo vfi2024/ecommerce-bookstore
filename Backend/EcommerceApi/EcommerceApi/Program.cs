@@ -116,7 +116,7 @@ app.MapGet("/", () => "Ecommerce API is running!");
 app.MapProdusEndpoints();
 app.MapAuthEndpoints();
 
-app.MapGet("/test-eroare", () => { throw new Exception("test"); });
+
 
 
 app.Run();

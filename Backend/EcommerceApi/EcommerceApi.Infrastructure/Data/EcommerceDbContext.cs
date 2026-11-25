@@ -17,5 +17,20 @@ public class EcommerceDbContext : IdentityDbContext<User>
     { }
 
     public DbSet<Produs> Produse { get; set; }
+    public DbSet<Comanda> Comenzi { get; set; }
+    public DbSet<LinieComanda> LiniiComanda { get; set; }
+
+
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<Comanda>().Property(c => c.Total).HasPrecision(18, 2);
+        builder.Entity<LinieComanda>().Property(l => l.PretUnitar).
+                                       HasPrecision(18, 2);
+    }
+
+
 }
 
