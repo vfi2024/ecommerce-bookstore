@@ -2,6 +2,7 @@ using EcommerceApi.Application.Interfaces;
 using EcommerceApi.Application.Services;
 using EcommerceApi.Application.Validators;
 using EcommerceApi.Endpoints;
+using EcommerceApi.ErrorHandling;
 using EcommerceApi.Infrastructure.Data;
 using EcommerceApi.Infrastructure.Identity;
 using EcommerceApi.Infrastructure.Repositories;
@@ -72,7 +73,13 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 app.UseCors("AllowReactApp");
 
@@ -108,5 +115,8 @@ app.MapGet("/", () => "Ecommerce API is running!");
 
 app.MapProdusEndpoints();
 app.MapAuthEndpoints();
+
+app.MapGet("/test-eroare", () => { throw new Exception("test"); });
+
 
 app.Run();
