@@ -22,6 +22,64 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.Comanda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataComenzii")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Comenzi");
+                });
+
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.LinieComanda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantitate")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ComandaId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PretUnitar")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ProdusId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ComandaId");
+
+                    b.HasIndex("ProdusId");
+
+                    b.ToTable("LiniiComanda");
+                });
+
             modelBuilder.Entity("EcommerceApi.Domain.Entities.Produs", b =>
                 {
                     b.Property<int>("Id")
@@ -53,7 +111,7 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Produse", (string)null);
+                    b.ToTable("Produse");
                 });
 
             modelBuilder.Entity("EcommerceApi.Infrastructure.Identity.User", b =>
@@ -261,6 +319,25 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.LinieComanda", b =>
+                {
+                    b.HasOne("EcommerceApi.Domain.Entities.Comanda", "Comanda")
+                        .WithMany("Linii")
+                        .HasForeignKey("ComandaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EcommerceApi.Domain.Entities.Produs", "Produs")
+                        .WithMany()
+                        .HasForeignKey("ProdusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Comanda");
+
+                    b.Navigation("Produs");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -310,6 +387,11 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.Comanda", b =>
+                {
+                    b.Navigation("Linii");
                 });
 #pragma warning restore 612, 618
         }
