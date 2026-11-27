@@ -15,6 +15,12 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Text;
 
+
+using EcommerceApi.Application.Interfaces;//IComandaService,  IComandaRepository
+using EcommerceApi.Application.Services; // ComandaService
+using EcommerceApi.Infrastructure.Repositories; // ComandaRepository
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -30,6 +36,9 @@ builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<IProdusRepository, ProdusRepository>();
 builder.Services.AddScoped<IProdusService, ProdusService>();
 builder.Services.AddValidatorsFromAssemblyContaining<ProdusCreateDtoValidator>();
+
+builder.Services.AddScoped<IComandaRepository, ComandaRepository>();
+builder.Services.AddScoped<IComandaService, ComandaService>();
 
 builder.Services.AddIdentity<User, IdentityRole>(options =>
 {
@@ -115,6 +124,7 @@ app.MapGet("/", () => "Ecommerce API is running!");
 
 app.MapProdusEndpoints();
 app.MapAuthEndpoints();
+app.MapComandaEndpoints();
 
 
 
