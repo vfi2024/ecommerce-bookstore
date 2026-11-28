@@ -1,11 +1,42 @@
 import { Link } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { useAuth } from "../auth/AuthContext";
 import { useCos } from "../store/useCos";
+import type { ArticolCos } from "../store/useCos";
+
+async function plaseazaComanda(articole: ArticolCos[], token: string | null) {
+  const response = await fetch("https://localhost:7245/comenzi", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      linii: articole.map((a) => ({ produsId: a.id, cantitate: a.cantitate })),
+    }),
+  });
+
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new Error(data?.title ?? "Eroare la plasarea comenzii");
+  }
+
+  return response.json();
+}
 
 function PaginaCos() {
   const articole = useCos((state) => state.articole);
   const sterge = useCos((state) => state.sterge);
   const schimbaCantitatea = useCos((state) => state.schimbaCantitatea);
   const goleste = useCos((state) => state.goleste);
+  const { token } = useAuth();
+
+  const mutation = useMutation({
+    mutationFn: () => plaseazaComanda(articole, token),
+    onSuccess: () => {
+      goleste();
+    },
+  });
 
   const total = articole.reduce((suma, a) => suma + a.pret * a.cantitate, 0);
 
@@ -24,8 +55,17 @@ function PaginaCos() {
       </header>
 
       <main className="mx-auto max-w-3xl px-6 py-8">
+        {mutation.isSuccess && (
+          <div className="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-green-800">
+            Comanda #{mutation.data.id} a fost plasată. Total:{" "}
+            {mutation.data.total.toFixed(2)} lei.
+          </div>
+        )}
+
         {articole.length === 0 ? (
-          <p className="text-slate-500">Coșul este gol.</p>
+          !mutation.isSuccess && (
+            <p className="text-slate-500">Coșul este gol.</p>
+          )
         ) : (
           <>
             <ul className="space-y-4">
@@ -88,6 +128,25 @@ function PaginaCos() {
                 <span className="text-indigo-600">{total.toFixed(2)} lei</span>
               </p>
             </div>
+
+            <button
+              onClick={() => mutation.mutate()}
+              disabled={mutation.isPending || !token}
+              className="mt-4 w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {mutation.isPending ? "Se trimite..." : "Plasează comanda"}
+            </button>
+            {!token && (
+              <p className="mt-2 text-sm text-slate-500">
+                Autentifică-te ca să poți plasa comanda.
+              </p>
+            )}
+
+            {mutation.isError && (
+              <p role="alert" className="mt-3 text-sm text-red-600">
+                {mutation.error.message}
+              </p>
+            )}
           </>
         )}
       </main>
