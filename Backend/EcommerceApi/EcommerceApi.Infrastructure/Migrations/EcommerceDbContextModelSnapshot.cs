@@ -22,6 +22,46 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.Categorie", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nume")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categorii");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nume = "Productivitate"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nume = "Obiceiuri și disciplină"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nume = "Comunicare și relații"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nume = "Mindset și motivație"
+                        });
+                });
+
             modelBuilder.Entity("EcommerceApi.Domain.Entities.Comanda", b =>
                 {
                     b.Property<int>("Id")
@@ -88,6 +128,9 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CategorieId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DataCreare")
                         .HasColumnType("datetime2");
 
@@ -110,6 +153,8 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategorieId");
 
                     b.ToTable("Produse");
                 });
@@ -338,6 +383,15 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                     b.Navigation("Produs");
                 });
 
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.Produs", b =>
+                {
+                    b.HasOne("EcommerceApi.Domain.Entities.Categorie", "Categorie")
+                        .WithMany("Produse")
+                        .HasForeignKey("CategorieId");
+
+                    b.Navigation("Categorie");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -387,6 +441,11 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("EcommerceApi.Domain.Entities.Categorie", b =>
+                {
+                    b.Navigation("Produse");
                 });
 
             modelBuilder.Entity("EcommerceApi.Domain.Entities.Comanda", b =>
