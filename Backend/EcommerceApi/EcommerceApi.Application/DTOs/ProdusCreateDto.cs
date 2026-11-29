@@ -9,5 +9,7 @@
 
         public string ImagineUrl { get; set; } = string.Empty;
 
+        public int? CategorieId { get; set; }
+
     }
 }

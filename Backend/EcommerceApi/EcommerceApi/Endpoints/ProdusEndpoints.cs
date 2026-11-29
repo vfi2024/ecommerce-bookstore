@@ -15,7 +15,7 @@ public static class ProdusEndpoints
             Results.Ok(await service.GetAllAsync()));
 
         group.MapGet("/{id}", async (int id, IProdusService service) =>
-            await service.GetByIdAsync(id) is Produs produs
+                await service.GetByIdAsync(id) is ProdusDto produs
                 ? Results.Ok(produs)
                 : Results.NotFound());
 

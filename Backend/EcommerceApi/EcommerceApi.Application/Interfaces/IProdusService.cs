@@ -1,13 +1,12 @@
 ﻿using EcommerceApi.Application.DTOs;
-using EcommerceApi.Domain.Entities;
 
 namespace EcommerceApi.Application.Interfaces;
 
 public interface IProdusService
 {
-    Task<List<Produs>> GetAllAsync();
-    Task<Produs?> GetByIdAsync(int id);
-    Task<Produs> CreateAsync(ProdusCreateDto dto);
-    Task<Produs?> UpdateAsync(int id, ProdusUpdateDto dto);
+    Task<List<ProdusDto>> GetAllAsync();
+    Task<ProdusDto?> GetByIdAsync(int id);
+    Task<ProdusDto> CreateAsync(ProdusCreateDto dto);
+    Task<ProdusDto?> UpdateAsync(int id, ProdusUpdateDto dto);
     Task<bool> DeleteAsync(int id);
 }

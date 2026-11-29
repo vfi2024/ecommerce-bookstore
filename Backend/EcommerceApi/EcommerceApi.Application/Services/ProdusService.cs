@@ -13,11 +13,19 @@ public class ProdusService : IProdusService
         _repository = repository;
     }
 
-    public Task<List<Produs>> GetAllAsync() => _repository.GetAllAsync();
+    public async Task<List<ProdusDto>> GetAllAsync()
+    {
+        var produse = await _repository.GetAllAsync();
+        return produse.Select(ToDto).ToList();
+    }
 
-    public Task<Produs?> GetByIdAsync(int id) => _repository.GetByIdAsync(id);
+    public async Task<ProdusDto?> GetByIdAsync(int id)
+    {
+        var produs = await _repository.GetByIdAsync(id);
+        return produs is null ? null : ToDto(produs);
+    }
 
-    public async Task<Produs> CreateAsync(ProdusCreateDto dto)
+    public async Task<ProdusDto> CreateAsync(ProdusCreateDto dto)
     {
         var produs = new Produs
         {
@@ -25,13 +33,18 @@ public class ProdusService : IProdusService
             Descriere = dto.Descriere,
             Pret = dto.Pret,
             Stoc = dto.Stoc,
-            ImagineUrl = dto.ImagineUrl
+            ImagineUrl = dto.ImagineUrl,
+            CategorieId = dto.CategorieId
         };
 
-        return await _repository.AddAsync(produs);
+        await _repository.AddAsync(produs);
+
+        // recitim produsul, ca să vină cu categoria încărcată
+        var salvat = await _repository.GetByIdAsync(produs.Id);
+        return ToDto(salvat!);
     }
 
-    public async Task<Produs?> UpdateAsync(int id, ProdusUpdateDto dto)
+    public async Task<ProdusDto?> UpdateAsync(int id, ProdusUpdateDto dto)
     {
         var produs = await _repository.GetByIdAsync(id);
         if (produs is null) return null;
@@ -41,9 +54,12 @@ public class ProdusService : IProdusService
         produs.Pret = dto.Pret;
         produs.Stoc = dto.Stoc;
         produs.ImagineUrl = dto.ImagineUrl;
+        produs.CategorieId = dto.CategorieId;
 
         await _repository.UpdateAsync(produs);
-        return produs;
+
+        var actualizat = await _repository.GetByIdAsync(id);
+        return ToDto(actualizat!);
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -54,4 +70,17 @@ public class ProdusService : IProdusService
         await _repository.DeleteAsync(produs);
         return true;
     }
+
+    private static ProdusDto ToDto(Produs p) => new()
+    {
+        Id = p.Id,
+        Nume = p.Nume,
+        Descriere = p.Descriere,
+        Pret = p.Pret,
+        Stoc = p.Stoc,
+        DataCreare = p.DataCreare,
+        ImagineUrl = p.ImagineUrl,
+        CategorieId = p.CategorieId,
+        CategorieNume = p.Categorie?.Nume
+    };
 }

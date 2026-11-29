@@ -13,12 +13,16 @@ public class ProdusRepository : IProdusRepository
     {
         _db = db;
     }
-
     public async Task<List<Produs>> GetAllAsync() =>
-        await _db.Produse.ToListAsync();
+    await _db.Produse
+        .Include(p => p.Categorie)
+        .AsNoTracking()
+        .ToListAsync();
 
     public async Task<Produs?> GetByIdAsync(int id) =>
-        await _db.Produse.FindAsync(id);
+        await _db.Produse
+            .Include(p => p.Categorie)
+            .FirstOrDefaultAsync(p => p.Id == id);
 
     public async Task<Produs> AddAsync(Produs produs)
     {

@@ -12,5 +12,6 @@ public class ProdusUpdateDtoValidator : AbstractValidator<ProdusUpdateDto>
         RuleFor(x => x.Pret).GreaterThan(0);
         RuleFor(x => x.Stoc).GreaterThanOrEqualTo(0);
         RuleFor(x => x.ImagineUrl).MaximumLength(500);
+        RuleFor(p => p.CategorieId).GreaterThan(0).When(p => p.CategorieId.HasValue);
     }
 }
