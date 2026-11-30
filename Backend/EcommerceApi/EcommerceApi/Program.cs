@@ -37,6 +37,10 @@ builder.Services.AddScoped<IProdusRepository, ProdusRepository>();
 builder.Services.AddScoped<IProdusService, ProdusService>();
 builder.Services.AddValidatorsFromAssemblyContaining<ProdusCreateDtoValidator>();
 
+builder.Services.AddScoped<ICategorieRepository, CategorieRepository>();
+builder.Services.AddScoped<ICategorieService, CategorieService>();
+
+
 builder.Services.AddScoped<IComandaRepository, ComandaRepository>();
 builder.Services.AddScoped<IComandaService, ComandaService>();
 
@@ -125,6 +129,7 @@ app.MapGet("/", () => "Ecommerce API is running!");
 app.MapProdusEndpoints();
 app.MapAuthEndpoints();
 app.MapComandaEndpoints();
+app.MapCategorieEndpoints();
 
 
 
