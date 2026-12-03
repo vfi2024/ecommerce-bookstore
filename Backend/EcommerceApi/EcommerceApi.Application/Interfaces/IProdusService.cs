@@ -9,4 +9,7 @@ public interface IProdusService
     Task<ProdusDto> CreateAsync(ProdusCreateDto dto);
     Task<ProdusDto?> UpdateAsync(int id, ProdusUpdateDto dto);
     Task<bool> DeleteAsync(int id);
+
+    Task<RezultatPaginat<ProdusDto>> GetPaginatAsync(
+    int pagina, int dimensiunePagina, int? categorieId, string? cauta);
 }

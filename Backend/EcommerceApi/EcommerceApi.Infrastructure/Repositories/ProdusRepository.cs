@@ -42,4 +42,31 @@ public class ProdusRepository : IProdusRepository
         _db.Produse.Remove(produs);
         await _db.SaveChangesAsync();
     }
+
+    public async Task<(List<Produs> Items, int Total)> GetPaginatAsync(
+    int pagina, int dimensiunePagina, int? categorieId, string? cauta)
+    {
+        var query = _db.Produse
+            .Include(p => p.Categorie)
+            .AsNoTracking()
+            .AsQueryable();
+
+        if (categorieId.HasValue)
+            query = query.Where(p => p.CategorieId == categorieId.Value);
+
+        if (!string.IsNullOrWhiteSpace(cauta))
+            query = query.Where(p => p.Nume.Contains(cauta));
+
+        var total = await query.CountAsync();
+
+        var items = await query
+            .OrderBy(p => p.Nume)
+            .Skip((pagina - 1) * dimensiunePagina)
+            .Take(dimensiunePagina)
+            .ToListAsync();
+
+        return (items, total);
+    }
+
+
 }

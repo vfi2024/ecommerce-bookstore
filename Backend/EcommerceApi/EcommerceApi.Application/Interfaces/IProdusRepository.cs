@@ -9,4 +9,7 @@ public interface IProdusRepository
     Task<Produs> AddAsync(Produs produs);
     Task UpdateAsync(Produs produs);
     Task DeleteAsync(Produs produs);
+
+    Task<(List<Produs> Items, int Total)> GetPaginatAsync(
+    int pagina, int dimensiunePagina, int? categorieId, string? cauta);
 }

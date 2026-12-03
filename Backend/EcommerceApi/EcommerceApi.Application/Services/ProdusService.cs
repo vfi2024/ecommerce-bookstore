@@ -83,4 +83,25 @@ public class ProdusService : IProdusService
         CategorieId = p.CategorieId,
         CategorieNume = p.Categorie?.Nume
     };
+
+
+
+    public async Task<RezultatPaginat<ProdusDto>> GetPaginatAsync(
+    int pagina, int dimensiunePagina, int? categorieId, string? cauta)
+    {
+        pagina = Math.Max(pagina, 1);
+        dimensiunePagina = Math.Clamp(dimensiunePagina, 1, 50);
+
+        var (items, total) = await _repository.GetPaginatAsync(
+            pagina, dimensiunePagina, categorieId, cauta);
+
+        return new RezultatPaginat<ProdusDto>
+        {
+            Items = items.Select(ToDto).ToList(),
+            Total = total,
+            Pagina = pagina,
+            DimensiunePagina = dimensiunePagina
+        };
+    }
+
 }

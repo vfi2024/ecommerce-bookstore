@@ -11,8 +11,16 @@ public static class ProdusEndpoints
     {
         var group = app.MapGroup("/produse");
 
-        group.MapGet("/", async (IProdusService service) =>
-            Results.Ok(await service.GetAllAsync()));
+
+
+        group.MapGet("/", async (
+        IProdusService service,
+        int? categorieId,
+        string? cauta,
+        int pagina = 1,
+        int dimensiunePagina = 12) =>
+        Results.Ok(await service.GetPaginatAsync(pagina, dimensiunePagina, categorieId, cauta)));
+
 
         group.MapGet("/{id}", async (int id, IProdusService service) =>
                 await service.GetByIdAsync(id) is ProdusDto produs
