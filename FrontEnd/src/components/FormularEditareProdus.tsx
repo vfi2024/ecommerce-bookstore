@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../auth/AuthContext";
 import EroareCamp from "./EroareCamp";
 import { EroareValidare, aruncaEroareDinRaspuns } from "../utils/erori";
+import { useCategorii } from "../hooks/useCategorii";
 
 interface ProdusUpdateDto {
   nume: string;
@@ -10,6 +11,7 @@ interface ProdusUpdateDto {
   pret: number;
   stoc: number;
   imagineUrl: string;
+  categorieId: number | null;
 }
 
 interface FormularEditareProdusProps {
@@ -42,7 +44,11 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
   const [pret, setPret] = useState(initial.pret);
   const [stoc, setStoc] = useState(initial.stoc);
   const [imagineUrl, setImagineUrl] = useState(initial.imagineUrl);
+  const [categorieId, setCategorieId] = useState<number | null>(
+    initial.categorieId,
+  );
 
+  const { data: categorii } = useCategorii();
   const queryClient = useQueryClient();
   const { token } = useAuth();
 
@@ -59,7 +65,7 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    mutation.mutate({ nume, descriere, pret, stoc, imagineUrl });
+    mutation.mutate({ nume, descriere, pret, stoc, imagineUrl, categorieId });
   }
 
   const clasaInput =
@@ -111,6 +117,21 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
         className={clasaInput}
       />
       <EroareCamp mesaje={eroriCamp.ImagineUrl} />
+      <select
+        value={categorieId ?? ""}
+        onChange={(e) =>
+          setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+        }
+        className={clasaInput}
+      >
+        <option value="">Fără categorie</option>
+        {categorii?.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.nume}
+          </option>
+        ))}
+      </select>
+      <EroareCamp mesaje={eroriCamp.CategorieId} />
 
       {mutation.isError && !(mutation.error instanceof EroareValidare) && (
         <p className="text-sm text-red-600">{mutation.error.message}</p>

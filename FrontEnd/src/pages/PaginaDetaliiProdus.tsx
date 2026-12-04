@@ -10,6 +10,8 @@ interface Produs {
   pret: number;
   stoc: number;
   imagineUrl: string;
+  categorieId: number | null;
+  categorieNume: string | null;
 }
 
 async function getProdus(id: string): Promise<Produs> {
@@ -66,6 +68,11 @@ function PaginaDetaliiProdus() {
               <h2 className="text-xl font-semibold text-slate-900">
                 {produs.nume}
               </h2>
+              {produs.categorieNume && (
+                <p className="mt-1 text-sm font-medium text-indigo-600">
+                  {produs.categorieNume}
+                </p>
+              )}
               <p className="mt-2 text-slate-600">{produs.descriere}</p>
               <p className="mt-4 text-2xl font-bold text-indigo-600">
                 {produs.pret} lei
@@ -85,6 +92,7 @@ function PaginaDetaliiProdus() {
                   pret: produs.pret,
                   stoc: produs.stoc,
                   imagineUrl: produs.imagineUrl,
+                  categorieId: produs.categorieId,
                 }}
               />
             )}
