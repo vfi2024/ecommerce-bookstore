@@ -7,7 +7,7 @@ import PaginaRegister from "./pages/PaginaRegister";
 import PaginaCos from "./pages/PaginaCos"; // NOU
 import { useAuth } from "./auth/AuthContext";
 import { useCos } from "./store/useCos"; // NOU
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
 interface Produs {
@@ -26,12 +26,36 @@ interface RezultatPaginat<T> {
 }
 
 const DIMENSIUNE_PAGINA = 6;
+interface Categorie {
+  id: number;
+  nume: string;
+}
 
-async function getProduse(pagina: number): Promise<RezultatPaginat<Produs>> {
-  const response = await fetch(
-    `https://localhost:7245/produse?pagina=${pagina}&dimensiunePagina=${DIMENSIUNE_PAGINA}`,
-  );
+interface FiltreProduse {
+  pagina: number;
+  categorieId: number | null;
+  cauta: string;
+}
+
+async function getProduse(
+  filtre: FiltreProduse,
+): Promise<RezultatPaginat<Produs>> {
+  const params = new URLSearchParams({
+    pagina: String(filtre.pagina),
+    dimensiunePagina: String(DIMENSIUNE_PAGINA),
+  });
+  if (filtre.categorieId !== null)
+    params.set("categorieId", String(filtre.categorieId));
+  if (filtre.cauta) params.set("cauta", filtre.cauta);
+
+  const response = await fetch(`https://localhost:7245/produse?${params}`);
   if (!response.ok) throw new Error("Eroare la încărcarea produselor");
+  return response.json();
+}
+
+async function getCategorii(): Promise<Categorie[]> {
+  const response = await fetch("https://localhost:7245/categorii");
+  if (!response.ok) throw new Error("Eroare la încărcarea categoriilor");
   return response.json();
 }
 
@@ -44,14 +68,35 @@ function ListaProduse() {
   );
 
   const [pagina, setPagina] = useState(1);
+  const [categorieId, setCategorieId] = useState<number | null>(null);
+  const [cautaInput, setCautaInput] = useState(""); // ce scrie utilizatorul
+  const [cauta, setCauta] = useState(""); // ce s-a trimis efectiv la API
+
+  const { data: categorii } = useQuery({
+    queryKey: ["categorii"],
+    queryFn: getCategorii,
+  });
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["produse", pagina],
-    queryFn: () => getProduse(pagina),
+    queryKey: ["produse", pagina, categorieId, cauta],
+    queryFn: () => getProduse({ pagina, categorieId, cauta }),
     placeholderData: keepPreviousData,
   });
 
-  const totalPagini = data ? Math.ceil(data.total / DIMENSIUNE_PAGINA) : 1;
+  const totalPagini = data
+    ? Math.max(1, Math.ceil(data.total / DIMENSIUNE_PAGINA))
+    : 1;
+
+  function alegeCategoria(id: number | null) {
+    setCategorieId(id);
+    setPagina(1);
+  }
+
+  function trimiteCautarea(e: FormEvent) {
+    e.preventDefault();
+    setCauta(cautaInput.trim());
+    setPagina(1);
+  }
 
   if (isLoading)
     return <p className="p-8 text-center text-slate-500">Se încarcă...</p>;
@@ -117,6 +162,54 @@ function ListaProduse() {
 
       <main className="mx-auto max-w-6xl px-6 py-8">
         {isAdmin && <FormularProdus />}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => alegeCategoria(null)}
+              className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+                categorieId === null
+                  ? "bg-indigo-600 text-white"
+                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+              }`}
+            >
+              Toate
+            </button>
+            {categorii?.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => alegeCategoria(c.id)}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+                  categorieId === c.id
+                    ? "bg-indigo-600 text-white"
+                    : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+                }`}
+              >
+                {c.nume}
+              </button>
+            ))}
+          </div>
+
+          <form onSubmit={trimiteCautarea} className="flex gap-2">
+            <input
+              value={cautaInput}
+              onChange={(e) => setCautaInput(e.target.value)}
+              placeholder="Caută după nume..."
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+              Caută
+            </button>
+          </form>
+        </div>
+
+        {data?.items.length === 0 && (
+          <p className="mt-8 text-center text-slate-500">
+            Nu s-au găsit produse.
+          </p>
+        )}
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {data?.items.map((produs) => (
             <CardProdus
