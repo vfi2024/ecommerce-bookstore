@@ -1,11 +1,14 @@
 using EcommerceApi.Application.Interfaces;
+using EcommerceApi.Application.Interfaces;//IComandaService,  IComandaRepository
 using EcommerceApi.Application.Services;
+using EcommerceApi.Application.Services; // ComandaService
 using EcommerceApi.Application.Validators;
 using EcommerceApi.Endpoints;
 using EcommerceApi.ErrorHandling;
 using EcommerceApi.Infrastructure.Data;
 using EcommerceApi.Infrastructure.Identity;
 using EcommerceApi.Infrastructure.Repositories;
+using EcommerceApi.Infrastructure.Repositories; // ComandaRepository
 using EcommerceApi.Infrastructure.Services;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -14,14 +17,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Text;
-
-
-using EcommerceApi.Application.Interfaces;//IComandaService,  IComandaRepository
-using EcommerceApi.Application.Services; // ComandaService
-using EcommerceApi.Infrastructure.Repositories; // ComandaRepository
-
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .Enrich.FromLogContext());
+
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -91,6 +94,9 @@ builder.Services.AddProblemDetails();
 
 
 var app = builder.Build();
+
+
+
 
 app.UseExceptionHandler();
 

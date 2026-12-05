@@ -8,3 +8,5 @@ obj/
 # Fișiere locale
 .env
 .env.local
+
+logs/ 
