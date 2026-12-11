@@ -34,13 +34,33 @@ public static class AuthEndpoints
 
         group.MapPost("/login", async (LoginDto dto, UserManager<User> userManager, TokenService tokenService) =>
         {
+            
+                  
+                     
+    
+
             var user = await userManager.FindByEmailAsync(dto.Email);
             if (user is null) return Results.Unauthorized();
 
+            if (await userManager.IsLockedOutAsync(user))
+                return Results.Problem(
+                    title: "Contul este blocat temporar. Încearcă din nou mai târziu.",
+                    statusCode: StatusCodes.Status423Locked);
+
             var parolaCorecta = await userManager.CheckPasswordAsync(user, dto.Parola);
-            if (!parolaCorecta) return Results.Unauthorized();
+            if (!parolaCorecta)
+            {
+                await userManager.AccessFailedAsync(user);
+                return Results.Unauthorized();
+            }
+
+            await userManager.ResetAccessFailedCountAsync(user);
 
             var roluri = await userManager.GetRolesAsync(user);
+
+
+
+
             var token = tokenService.GenerateToken(user, roluri);
 
             return Results.Ok(new { token });
