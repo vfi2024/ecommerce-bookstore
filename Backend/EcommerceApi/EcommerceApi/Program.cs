@@ -16,8 +16,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
-using System.Text;
 using Serilog;
+using System.Text;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -114,6 +115,21 @@ builder.Services.AddCors(options =>
 
 
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddPolicy("auth", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "necunoscut",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 3,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+});
+
 
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -160,8 +176,11 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapGet("/", () => "Ecommerce API is running!");
 

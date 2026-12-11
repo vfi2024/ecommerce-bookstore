@@ -30,7 +30,7 @@ public static class AuthEndpoints
             await userManager.AddToRoleAsync(user, "Client");
 
             return Results.Ok(new { mesaj = "Utilizator înregistrat cu succes" });
-        });
+        }).RequireRateLimiting("auth"); 
 
         group.MapPost("/login", async (LoginDto dto, UserManager<User> userManager, TokenService tokenService) =>
         {
@@ -64,6 +64,6 @@ public static class AuthEndpoints
             var token = tokenService.GenerateToken(user, roluri);
 
             return Results.Ok(new { token });
-        });
+        }).RequireRateLimiting("auth");
     }
 }
