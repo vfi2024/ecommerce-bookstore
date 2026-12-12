@@ -9,9 +9,11 @@ using EcommerceApi.Infrastructure.Data;
 using EcommerceApi.Infrastructure.Identity;
 using EcommerceApi.Infrastructure.Repositories;
 using EcommerceApi.Infrastructure.Repositories; // ComandaRepository
+using EcommerceApi.Infrastructure.Repositories;
 using EcommerceApi.Infrastructure.Services;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -130,6 +132,8 @@ builder.Services.AddRateLimiter(options =>
             }));
 });
 
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<EcommerceDbContext>("baza-de-date", tags: new[] { "ready" });
 
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -180,6 +184,17 @@ app.UseHttpsRedirection();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+
+
+app.MapHealthChecks("/health/live", new HealthCheckOptions
+{
+    Predicate = _ => false
+});
+
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains("ready")
+});
 
 
 app.MapGet("/", () => "Ecommerce API is running!");
