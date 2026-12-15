@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -18,6 +20,8 @@
   <ItemGroup>
     <ProjectReference Include="..\EcommerceApi.Application\EcommerceApi.Application.csproj" />
     <ProjectReference Include="..\EcommerceApi.Domain\EcommerceApi.Domain.csproj" />
+    <ProjectReference Include="..\EcommerceApi.Infrastructure\EcommerceApi.Infrastructure.csproj" />
+    <ProjectReference Include="..\EcommerceApi\EcommerceApi.csproj" />
   </ItemGroup>
 
   <ItemGroup>

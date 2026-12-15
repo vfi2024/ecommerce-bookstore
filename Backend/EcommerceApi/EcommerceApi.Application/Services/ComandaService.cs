@@ -37,7 +37,7 @@ public class ComandaService : IComandaService
             if (produs is null)
                 return RezultatComanda.Esec($"Produsul cu id {linie.ProdusId} nu există.");
 
-            if (produs.Stoc > linie.Cantitate)
+            if (produs.Stoc < linie.Cantitate)
                 return RezultatComanda.Esec(
                     $"Stoc insuficient pentru '{produs.Nume}'. Disponibil: {produs.Stoc}.");
 
