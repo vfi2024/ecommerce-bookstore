@@ -143,7 +143,14 @@ builder.Services.AddProblemDetails();
 var app = builder.Build();
 
 
-
+//de sters
+if (app.Configuration.GetValue<bool>("ApplyMigrationsOnStartup"))
+{
+    using var migrationScope = app.Services.CreateScope();
+    var db = migrationScope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
+    db.Database.Migrate();
+}
+//end de sters
 
 app.UseExceptionHandler();
 
