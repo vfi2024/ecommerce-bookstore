@@ -6,6 +6,7 @@ import { useCategorii } from "../hooks/useCategorii";
 
 interface ProdusCreateDto {
   nume: string;
+  autor: string;
   descriere: string;
   pret: number;
   stoc: number;
@@ -35,6 +36,7 @@ function FormularProdus() {
   const [pret, setPret] = useState(0);
   const [stoc, setStoc] = useState(0);
   const [categorieId, setCategorieId] = useState<number | null>(null);
+  const [autor, setAutor] = useState("");
 
   const { data: categorii } = useCategorii();
   const queryClient = useQueryClient();
@@ -45,6 +47,7 @@ function FormularProdus() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["produse"] });
       setNume("");
+      setAutor("");
       setDescriere("");
       setPret(0);
       setStoc(0);
@@ -59,7 +62,7 @@ function FormularProdus() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    mutation.mutate({ nume, descriere, pret, stoc, categorieId });
+    mutation.mutate({ nume, autor, descriere, pret, stoc, categorieId });
   }
 
   const clasaInput =
@@ -74,6 +77,12 @@ function FormularProdus() {
         value={nume}
         onChange={(e) => setNume(e.target.value)}
         placeholder="Nume"
+        className={clasaInput}
+      />
+      <input
+        value={autor}
+        onChange={(e) => setAutor(e.target.value)}
+        placeholder="Autor"
         className={clasaInput}
       />
       <input

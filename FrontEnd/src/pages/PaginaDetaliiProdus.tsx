@@ -6,6 +6,7 @@ import FormularEditareProdus from "../components/FormularEditareProdus";
 interface Produs {
   id: number;
   nume: string;
+  autor: string;
   descriere: string;
   pret: number;
   stoc: number;
@@ -73,6 +74,9 @@ function PaginaDetaliiProdus() {
                   {produs.categorieNume}
                 </p>
               )}
+              {produs.autor && (
+                <p className="mt-1 text-sm text-slate-500">de {produs.autor}</p>
+              )}
               <p className="mt-2 text-slate-600">{produs.descriere}</p>
               <p className="mt-4 text-2xl font-bold text-indigo-600">
                 {produs.pret} lei
@@ -88,6 +92,7 @@ function PaginaDetaliiProdus() {
                 id={produs.id}
                 initial={{
                   nume: produs.nume,
+                  autor: produs.autor,
                   descriere: produs.descriere,
                   pret: produs.pret,
                   stoc: produs.stoc,

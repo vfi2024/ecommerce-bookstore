@@ -7,6 +7,7 @@ import { useCategorii } from "../hooks/useCategorii";
 
 interface ProdusUpdateDto {
   nume: string;
+  autor: string;
   descriere: string;
   pret: number;
   stoc: number;
@@ -40,6 +41,7 @@ async function editeazaProdus(
 
 function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
   const [nume, setNume] = useState(initial.nume);
+  const [autor, setAutor] = useState(initial.autor);
   const [descriere, setDescriere] = useState(initial.descriere);
   const [pret, setPret] = useState(initial.pret);
   const [stoc, setStoc] = useState(initial.stoc);
@@ -65,7 +67,15 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    mutation.mutate({ nume, descriere, pret, stoc, imagineUrl, categorieId });
+    mutation.mutate({
+      nume,
+      autor,
+      descriere,
+      pret,
+      stoc,
+      imagineUrl,
+      categorieId,
+    });
   }
 
   const clasaInput =
@@ -87,6 +97,13 @@ function FormularEditareProdus({ id, initial }: FormularEditareProdusProps) {
         className={clasaInput}
       />
       <EroareCamp mesaje={eroriCamp.Nume} />
+      <input
+        value={autor}
+        onChange={(e) => setAutor(e.target.value)}
+        placeholder="Autor"
+        className={clasaInput}
+      />
+      <EroareCamp mesaje={eroriCamp.Autor} />
       <input
         value={descriere}
         onChange={(e) => setDescriere(e.target.value)}

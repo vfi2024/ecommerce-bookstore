@@ -13,6 +13,7 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 interface Produs {
   id: number;
   nume: string;
+  autor: string;
   pret: number;
   imagineUrl: string;
   categorieNume: string | null;
@@ -145,7 +146,7 @@ function ListaProduse() {
             disabled={pagina === 1}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Anterioara
+            Anterioară
           </button>
           <span className="text-sm text-slate-600">
             Pagina {pagina} din {totalPagini}
@@ -216,6 +217,7 @@ function ListaProduse() {
               key={produs.id}
               id={produs.id}
               nume={produs.nume}
+              autor={produs.autor}
               pret={produs.pret}
               imagineUrl={produs.imagineUrl}
             />

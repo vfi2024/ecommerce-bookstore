@@ -30,6 +30,7 @@ public class ProdusService : IProdusService
         var produs = new Produs
         {
             Nume = dto.Nume,
+            Autor = dto.Autor,
             Descriere = dto.Descriere,
             Pret = dto.Pret,
             Stoc = dto.Stoc,
@@ -50,6 +51,7 @@ public class ProdusService : IProdusService
         if (produs is null) return null;
 
         produs.Nume = dto.Nume;
+        produs.Autor = dto.Autor;
         produs.Descriere = dto.Descriere;
         produs.Pret = dto.Pret;
         produs.Stoc = dto.Stoc;
@@ -76,6 +78,7 @@ public class ProdusService : IProdusService
         Id = p.Id,
         Nume = p.Nume,
         Descriere = p.Descriere,
+        Autor = p.Autor,
         Pret = p.Pret,
         Stoc = p.Stoc,
         DataCreare = p.DataCreare,

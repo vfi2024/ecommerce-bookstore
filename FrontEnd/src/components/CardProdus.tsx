@@ -6,6 +6,7 @@ import { useCos } from "../store/useCos"; // NOU (1)
 interface CardProdusProps {
   id: number;
   nume: string;
+  autor: string;
   pret: number;
   imagineUrl: string;
 }
@@ -21,7 +22,7 @@ async function stergeProdus(id: number, token: string | null) {
   }
 }
 
-function CardProdus({ id, nume, pret, imagineUrl }: CardProdusProps) {
+function CardProdus({ id, nume, autor, pret, imagineUrl }: CardProdusProps) {
   const queryClient = useQueryClient();
   const { token, isAdmin } = useAuth();
   const adauga = useCos((state) => state.adauga); // NOU (2)
@@ -49,6 +50,7 @@ function CardProdus({ id, nume, pret, imagineUrl }: CardProdusProps) {
           />
         )}
         <h3 className="text-lg font-semibold text-slate-900">{nume}</h3>
+        {autor && <p className="mt-0.5 text-sm text-slate-500">{autor}</p>}
         <p className="mt-1 text-xl font-bold text-indigo-600">{pret} lei</p>
       </Link>
 

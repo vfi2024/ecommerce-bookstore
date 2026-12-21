@@ -4,6 +4,9 @@ public class ProdusDto
 {
     public int Id { get; set; }
     public string Nume { get; set; } = string.Empty;
+
+    public string Autor { get; set; } = string.Empty;
+
     public string Descriere { get; set; } = string.Empty;
     public decimal Pret { get; set; }
     public int Stoc { get; set; }

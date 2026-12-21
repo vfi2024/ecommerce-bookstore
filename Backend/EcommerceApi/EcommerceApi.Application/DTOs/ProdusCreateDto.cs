@@ -11,5 +11,7 @@
 
         public int? CategorieId { get; set; }
 
+        public string Autor { get; set; } = string.Empty;
+
     }
 }
