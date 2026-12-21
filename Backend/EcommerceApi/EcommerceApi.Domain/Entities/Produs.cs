@@ -17,6 +17,8 @@ namespace EcommerceApi.Domain.Entities;
         public int? CategorieId { get; set; }
         public Categorie? Categorie { get; set; }
 
+       public string Autor { get; set; } = string.Empty;
+
 
 
 }
