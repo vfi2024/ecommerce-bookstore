@@ -63,7 +63,7 @@ function PaginaDetaliiProdus() {
                 <img
                   src={produs.imagineUrl}
                   alt={produs.nume}
-                  className="mb-6 aspect-[3/2] w-full rounded-lg object-cover"
+                  className="mx-auto mb-6 aspect-[2/3] w-full max-w-xs rounded-lg object-cover"
                 />
               )}
               <h2 className="text-xl font-semibold text-slate-900">

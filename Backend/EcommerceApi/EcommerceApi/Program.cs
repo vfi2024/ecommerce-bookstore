@@ -150,6 +150,14 @@ if (app.Configuration.GetValue<bool>("ApplyMigrationsOnStartup"))
     var db = migrationScope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
     db.Database.Migrate();
 }
+
+
+if (app.Configuration.GetValue<bool>("SeedDemoData"))
+{
+    using var seedScope = app.Services.CreateScope();
+    var seedDb = seedScope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
+    await DatabaseSeeder.SeedAsync(seedDb);
+}
 //end de sters
 
 app.UseExceptionHandler();

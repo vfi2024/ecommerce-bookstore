@@ -46,7 +46,7 @@ function CardProdus({ id, nume, autor, pret, imagineUrl }: CardProdusProps) {
           <img
             src={imagineUrl}
             alt={nume}
-            className="mb-4 aspect-[3/2] w-full rounded-lg object-cover"
+            className="mb-4 aspect-[2/3] w-full rounded-lg object-cover"
           />
         )}
         <h3 className="text-lg font-semibold text-slate-900">{nume}</h3>
