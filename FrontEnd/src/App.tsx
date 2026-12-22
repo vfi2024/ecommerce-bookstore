@@ -195,7 +195,7 @@ function ListaProduse() {
             <input
               value={cautaInput}
               onChange={(e) => setCautaInput(e.target.value)}
-              placeholder="Caută după nume..."
+              placeholder="Caută după titlu sau autor..."
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
             />
             <button
