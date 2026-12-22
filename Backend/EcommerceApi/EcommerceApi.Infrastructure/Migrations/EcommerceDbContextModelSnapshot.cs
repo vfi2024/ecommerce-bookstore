@@ -43,22 +43,22 @@ namespace EcommerceApi.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Nume = "Productivitate"
+                            Nume = "Meditație și mindfulness"
                         },
                         new
                         {
                             Id = 2,
-                            Nume = "Obiceiuri și disciplină"
+                            Nume = "Evoluție spirituală"
                         },
                         new
                         {
                             Id = 3,
-                            Nume = "Comunicare și relații"
+                            Nume = "Terapii complementare"
                         },
                         new
                         {
                             Id = 4,
-                            Nume = "Mindset și motivație"
+                            Nume = "Yoga și respirație"
                         });
                 });
 

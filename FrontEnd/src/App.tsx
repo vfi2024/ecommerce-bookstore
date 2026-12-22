@@ -9,6 +9,7 @@ import { useAuth } from "./auth/AuthContext";
 import { useCos } from "./store/useCos"; // NOU
 import { useState, type FormEvent } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { NUME_MAGAZIN } from "./config.ts";
 
 interface Produs {
   id: number;
@@ -112,7 +113,7 @@ function ListaProduse() {
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <h1 className="text-2xl font-bold text-slate-900">Catalog Produse</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{NUME_MAGAZIN}</h1>
 
           {/* NOU: linkul spre coș + butonul de autentificare/deconectare */}
           <div className="flex items-center gap-4">

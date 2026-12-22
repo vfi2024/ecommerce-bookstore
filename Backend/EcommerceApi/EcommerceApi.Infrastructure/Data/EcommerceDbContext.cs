@@ -33,10 +33,10 @@ public class EcommerceDbContext : IdentityDbContext<User>
         builder.Entity<Categorie>().Property(c => c.Nume).HasMaxLength(100);
 
         builder.Entity<Categorie>().HasData(
-            new Categorie { Id = 1, Nume = "Productivitate" },
-            new Categorie { Id = 2, Nume = "Obiceiuri și disciplină" },
-            new Categorie { Id = 3, Nume = "Comunicare și relații" },
-            new Categorie { Id = 4, Nume = "Mindset și motivație" });
+            new Categorie { Id = 1, Nume = "Meditație și mindfulness" },
+            new Categorie { Id = 2, Nume = "Evoluție spirituală" },
+            new Categorie { Id = 3, Nume = "Terapii complementare" },
+            new Categorie { Id = 4, Nume = "Yoga și respirație" });
     }
 
 
