@@ -15,6 +15,10 @@ public class ApiFactory : WebApplicationFactory<Program>
         // cheie doar pentru teste (NU e cheia reală); Program.cs cere Jwt:Key la pornire
         Environment.SetEnvironmentVariable(
             "Jwt__Key", "cheie-doar-pentru-teste-nu-este-secreta-0123456789");
+
+       
+        Environment.SetEnvironmentVariable("ApplyMigrationsOnStartup", "false");
+        Environment.SetEnvironmentVariable("SeedDemoData", "false");
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
