@@ -55,7 +55,7 @@ public class ProdusRepository : IProdusRepository
             query = query.Where(p => p.CategorieId == categorieId.Value);
 
         if (!string.IsNullOrWhiteSpace(cauta))
-            query = query.Where(p => p.Nume.Contains(cauta));
+            query = query.Where(p => p.Nume.Contains(cauta) || p.Autor.Contains(cauta));
 
         var total = await query.CountAsync();
 
