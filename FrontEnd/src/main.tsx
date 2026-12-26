@@ -14,12 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <AuthProvider>
-          <div className="flex min-h-screen flex-col">
-            <div className="flex-1">
-              <App />
-            </div>
-            <Footer />
-          </div>
+          <App />
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
