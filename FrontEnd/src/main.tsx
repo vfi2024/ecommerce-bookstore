@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App.tsx";
 import "./index.css";
 import { AuthProvider } from "./auth/AuthContext.tsx";
-import Footer from "./components/Footer.tsx";
 
 const queryClient = new QueryClient();
 
