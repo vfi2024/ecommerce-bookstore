@@ -11,14 +11,14 @@ export default function Footer() {
         </p>
         <p className="mt-3">
           <a
-            className="text-indigo-600 hover:underline"
+            className="text-brand hover:underline"
             href={`mailto:${EMAIL_CONTACT}`}
           >
             {EMAIL_CONTACT}
           </a>
           {" · "}
           <a
-            className="text-indigo-600 hover:underline"
+            className="text-brand hover:underline"
             href={URL_GITHUB}
             target="_blank"
             rel="noreferrer"

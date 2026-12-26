@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate, Link } from "react-router-dom";
 
 interface RegisterDto {
   email: string;
@@ -14,9 +14,9 @@ interface EroareIdentity {
 }
 
 async function inregistreaza(dto: RegisterDto): Promise<void> {
-  const response = await fetch('https://localhost:7245/auth/register', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const response = await fetch("https://localhost:7245/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(dto),
   });
 
@@ -31,21 +31,21 @@ function extrageErori(mesaj: string): string[] {
     const erori: EroareIdentity[] = JSON.parse(mesaj);
     return erori.map((e) => e.description);
   } catch {
-    return ['Înregistrarea a eșuat'];
+    return ["Înregistrarea a eșuat"];
   }
 }
 
 function PaginaRegister() {
-  const [numeComplet, setNumeComplet] = useState('');
-  const [email, setEmail] = useState('');
-  const [parola, setParola] = useState('');
+  const [numeComplet, setNumeComplet] = useState("");
+  const [email, setEmail] = useState("");
+  const [parola, setParola] = useState("");
 
   const navigate = useNavigate();
 
   const mutation = useMutation({
     mutationFn: inregistreaza,
     onSuccess: () => {
-      navigate('/login');
+      navigate("/login");
     },
   });
 
@@ -67,21 +67,21 @@ function PaginaRegister() {
             value={numeComplet}
             onChange={(e) => setNumeComplet(e.target.value)}
             placeholder="Nume complet"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
           <input
             type="password"
             value={parola}
             onChange={(e) => setParola(e.target.value)}
             placeholder="Parolă"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
         </div>
 
@@ -96,14 +96,17 @@ function PaginaRegister() {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="mt-6 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="mt-6 w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50"
         >
-          {mutation.isPending ? 'Se înregistrează...' : 'Creează cont'}
+          {mutation.isPending ? "Se înregistrează..." : "Creează cont"}
         </button>
 
         <p className="mt-4 text-center text-sm text-slate-600">
-          Ai deja cont?{' '}
-          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-800">
+          Ai deja cont?{" "}
+          <Link
+            to="/login"
+            className="font-medium text-brand hover:text-brand-hover"
+          >
             Autentifică-te
           </Link>
         </p>

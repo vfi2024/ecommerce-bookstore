@@ -60,14 +60,14 @@ function PaginaLogin() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
           <input
             type="password"
             value={parola}
             onChange={(e) => setParola(e.target.value)}
             placeholder="Parolă"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
         </div>
 
@@ -78,14 +78,14 @@ function PaginaLogin() {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="mt-6 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="mt-6 w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50"
         >
           {mutation.isPending ? "Se autentifică..." : "Autentificare"}
         </button>
 
         <Link
           to="/"
-          className="mt-4 block text-center text-sm text-indigo-600 hover:text-indigo-800"
+          className="mt-4 block text-center text-sm text-brand hover:text-brand-hover"
         >
           ← Înapoi la catalog
         </Link>
@@ -94,7 +94,7 @@ function PaginaLogin() {
           Nu ai cont?{" "}
           <Link
             to="/register"
-            className="font-medium text-indigo-600 hover:text-indigo-800"
+            className="font-medium text-brand hover:text-brand-hover"
           >
             Înregistrează-te{" "}
           </Link>{" "}

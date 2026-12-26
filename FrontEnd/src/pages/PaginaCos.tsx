@@ -46,7 +46,7 @@ function PaginaCos() {
         <div className="mx-auto max-w-6xl px-6 py-5">
           <Link
             to="/"
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            className="text-sm font-medium text-brand hover:text-brand-hover"
           >
             ← Înapoi la catalog
           </Link>
@@ -125,14 +125,14 @@ function PaginaCos() {
               </button>
               <p className="text-lg font-bold text-slate-900">
                 Total:{" "}
-                <span className="text-indigo-600">{total.toFixed(2)} lei</span>
+                <span className="text-brand">{total.toFixed(2)} lei</span>
               </p>
             </div>
 
             <button
               onClick={() => mutation.mutate()}
               disabled={mutation.isPending || !token}
-              className="mt-4 w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="mt-4 w-full rounded-lg bg-brand px-4 py-3 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50"
             >
               {mutation.isPending ? "Se trimite..." : "Plasează comanda"}
             </button>

@@ -115,7 +115,7 @@ function ListaProduse() {
               onClick={() => alegeCategoria(null)}
               className={`rounded-full px-4 py-1.5 text-sm font-medium ${
                 categorieId === null
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-brand text-white"
                   : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
               }`}
             >
@@ -127,7 +127,7 @@ function ListaProduse() {
                 onClick={() => alegeCategoria(c.id)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium ${
                   categorieId === c.id
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-brand text-white"
                     : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
                 }`}
               >
@@ -145,7 +145,7 @@ function ListaProduse() {
             />
             <button
               type="submit"
-              className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover"
             >
               Caută
             </button>

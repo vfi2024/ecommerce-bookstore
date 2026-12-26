@@ -42,7 +42,7 @@ function PaginaDetaliiProdus() {
         <div className="mx-auto max-w-6xl px-6 py-5">
           <Link
             to="/"
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            className="text-sm font-medium text-brand hover:text-brand-hover"
           >
             ← Înapoi la catalog
           </Link>
@@ -70,7 +70,7 @@ function PaginaDetaliiProdus() {
                 {produs.nume}
               </h2>
               {produs.categorieNume && (
-                <p className="mt-1 text-sm font-medium text-indigo-600">
+                <p className="mt-1 text-sm font-medium text-brand">
                   {produs.categorieNume}
                 </p>
               )}
@@ -78,7 +78,7 @@ function PaginaDetaliiProdus() {
                 <p className="mt-1 text-sm text-slate-500">de {produs.autor}</p>
               )}
               <p className="mt-2 text-slate-600">{produs.descriere}</p>
-              <p className="mt-4 text-2xl font-bold text-indigo-600">
+              <p className="mt-4 text-2xl font-bold text-brand">
                 {produs.pret} lei
               </p>
               <p className="mt-1 text-sm text-slate-500">
