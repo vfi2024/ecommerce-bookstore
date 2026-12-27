@@ -7,6 +7,7 @@ import PaginaLogin from "./pages/PaginaLogin";
 import PaginaRegister from "./pages/PaginaRegister";
 import PaginaCos from "./pages/PaginaCos"; // NOU
 import { useAuth } from "./auth/AuthContext";
+import { Search } from "lucide-react";
 
 import { useState, type FormEvent } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
@@ -28,7 +29,7 @@ interface RezultatPaginat<T> {
   dimensiunePagina: number;
 }
 
-const DIMENSIUNE_PAGINA = 6;
+const DIMENSIUNE_PAGINA = 8;
 interface Categorie {
   id: number;
   nume: string;
@@ -110,13 +111,13 @@ function ListaProduse() {
       <div className="mx-auto max-w-6xl px-6 py-8">
         {isAdmin && <FormularProdus />}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               onClick={() => alegeCategoria(null)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 categorieId === null
                   ? "bg-brand text-white"
-                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+                  : "border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand"
               }`}
             >
               Toate
@@ -125,10 +126,10 @@ function ListaProduse() {
               <button
                 key={c.id}
                 onClick={() => alegeCategoria(c.id)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                   categorieId === c.id
                     ? "bg-brand text-white"
-                    : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+                    : "border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand"
                 }`}
               >
                 {c.nume}
@@ -136,18 +137,23 @@ function ListaProduse() {
             ))}
           </div>
 
-          <form onSubmit={trimiteCautarea} className="flex gap-2">
+          <form
+            onSubmit={trimiteCautarea}
+            className="relative w-full sm:w-auto"
+          >
             <input
               value={cautaInput}
               onChange={(e) => setCautaInput(e.target.value)}
               placeholder="Caută după titlu sau autor..."
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="w-full sm:w-64 rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-10 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
+
             <button
               type="submit"
-              className="rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover"
+              aria-label="Caută"
+              className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-500 transition hover:text-brand"
             >
-              Caută
+              <Search className="h-4 w-4" />
             </button>
           </form>
         </div>
